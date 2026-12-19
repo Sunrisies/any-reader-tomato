@@ -1,225 +1,129 @@
-# any-reader
+# Any Reader 番茄版
 
-[![npm version][npm-version-src]][npm-version-href]
-[![JSDocs][jsdocs-src]][jsdocs-href]
-[![satr][satr-src]][satr-href]
-[![issues][issues-src]][issues-href]
+<p align="center">
+  <img src="packages/vscode/resources/icon.png" width="128" alt="Any Reader 番茄版" />
+</p>
 
-## 目录
-
-- [软件介绍](#软件介绍)
-- [功能亮点](#功能亮点)
-- [界面预览](#界面预览)
-- [完整文档](https://aooiuu.github.io/any-reader/)
-- [声明](#声明)
-
-## 软件介绍
-
-开源的多平台自定义源资源聚合工具。支持小说、漫画阅读、视频播放、聚合搜索、发现分类等, 也支持本地资源TXT、EPUB
-
-**QQ群**(群内没有规则): 50057637
-
-**注意**: 软件不提供内容, 也不提供任何规则, 但你可以通过编写 [规则](https://aooiuu.github.io/any-reader/rule/), 控制呈现内容, [查看文档](https://aooiuu.github.io/any-reader/)
-
-**⚠️注意**: 在运行不受信任规则时有安全性风险!因为规则可以利用JS越权！请慎重使用未知的规则！
-
-<details>
-<summary>展开查看软件是如何工作的</summary>
-
-通过编写规则, 把不同的来源的数据以相同的格式呈现, 以达到聚合搜索、查看的的目的。
-
-类似 RSSHub 把数据输出为标准的 RSS 格式, AnyReader 通过编写规则把格式输出为 章节列表、内容、搜索、分类等统一格式
-
-规则由 XPath、JSONPath、CSS选择器、正则、JS脚本等组合而成。
-
-XPath、JSONPath、CSS选择器、正则让规则编写更简洁, 而 JS 脚本让规则编写更自由。
-
-内容类型目前分为小说、漫画、视频、音频、RSS、游戏。根据不同的内容类型呈现不同的查看页面。
-
-注意: 软件仅供个人学习交流之用，24小时内请自觉卸载，勿作商业用途。软件不提供内容, 也不提供任何规则。
-
-</details>
-
-<details>
-<summary>展开查看用户协议及免责申明</summary>
-
-1. 若您不同意本声明的任何内容，请您立即停止使用本软件。一旦您开始使用本软件产品和服务，则表示您已同意本声明的所有内容。
-2. 本软件仅供个人学习、研究和技术交流使用，仅提供展示功能，所有数据资源均由用户自身制作提供，包括但不限于小说、漫画、视频网站、媒体分享站点等。本软件无法控制这些资源的合法性、准确性、完整性或可用性，因此不对资源内容的真实性、合法性或适用性负责。
-3. 由于数据源为用户自行制作，我们在此特别提醒, 视频或弹幕中可能出现的任何第三方广告、产品推广信息等相关内容，均系第三方(含用户)行为植入，非本软件策划或添加。请您在体验过程中保持警惕，对这类信息的真实性及合法性进行自主甄别，如用户遇诈骗因此产生的损失，本平台不承担任何责任。
-4. 本软件仅使用Iframe嵌入多家视频平台网站内容, 对于用户在使用本软件过程中对如上网站进行的任何操作，本软件不承担任何责任。
-5. 为遵守网络安全法的内容审核要求，本软件不提供弹幕发送服务。关于弹幕展示，受限于本地性能未做数据清理，可能存在不良言论，请勿相信因此引起非必的要麻烦。同时如果用户通过任何渠道发表不良言论行为，该行为与本软件无关。我们呼吁用户文明用语，共同维护网络健康环境。
-6. 您在使用本软件时需自行负责所有操作和使用结果。本软件不对您通过使用本软件获取的任何内容负责，包括但不限于媒体资源的准确性、版权合规性、完整性、安全性和可用性。对于任何因使用本软件导致的损失、损害或法律纠纷，不承担任何责任。
-7. 您在使用本软件时必须遵守您所在国家/地区的相关法律法规，禁止使用本软件进行任何违反法律法规的活动，包括但不限于制作、上传、传播、存储任何违法、侵权、淫秽、诽谤、恶意软件等内容。如您违反相关法律法规，需自行承担法律责任。
-8. 本免责声明适用于本软件的所有用户。本软件保留随时修改、更新本声明的权利，并以Github Readme、软件更新等形式通知用户。请您定期查阅并遵守最新的免责声明。
-
-</details>
-
-## 功能亮点
-
-- **跨平台**: Windows `>=win10`、Mac、Linux
-- **多应用**: 桌面端、网页端、Docker、VSCode插件
-- **多类型**：小说、漫画、视频、~~音频~~
-- **自定义源**：通过 XPath、JSONPath、CSS选择器、正则、JS等轻松编写[规则](https://aooiuu.github.io/any-reader/rule/)
-- **生态兼容**：兼容 [eso](https://github.com/mabDc/eso) 源
-- **资源站接入**：支持导入苹果CMS、ZyPlayer
-- **开放解析库**：[规则解析库](https://aooiuu.github.io/any-reader/core/)分离, 你可以使用解析库开发自己的程序
-- **本地资源支持**：支持本地小说格式 TXT、Epub
-
-## 界面预览
-
-### 桌面端
-
-[![release](https://img.shields.io/github/downloads/aooiuu/any-reader/total)](https://github.com/aooiuu/any-reader/releases)
-
-[文档](https://aooiuu.github.io/any-reader/desktop/)
-
-<details>
-<summary>功能清单</summary>
-
-- [x] 本地小说阅读
-  - [x] txt格式
-  - [x] epub格式
-  - [x] 小说章节识别
-- [x] 在线小说阅读
-- [x] 自定义书源规则
-- [x] 自定义热键
-- [x] 漫画
-- [x] 视频
-- [x] 聚合搜索
-- [x] 发现页分类排行榜
-- [x] 收藏
-- [x] 历史记录
-- [x] 小说朗读
-- [x] 阅读进度保存
-- [x] 在线小说缓存
-
-</details>
-
-|                                              漫画                                               |                                              小说                                               |                                              视频                                               |
-| :---------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------: |
-| ![1](https://github.com/aooiuu/any-reader/assets/28108111/60098f86-222e-471f-a542-52e10394192c) | ![2](https://github.com/aooiuu/any-reader/assets/28108111/1b4f9c60-cada-432b-9a1d-f7d80bffa570) | ![3](https://github.com/aooiuu/any-reader/assets/28108111/ecd65276-ed1c-4577-b066-d788a322d1f4) |
-| ![4](https://github.com/aooiuu/any-reader/assets/28108111/e0a9ec10-e72e-49ed-8610-588f0af17a55) | ![5](https://github.com/aooiuu/any-reader/assets/28108111/997582a4-b69a-4bd9-8cc0-1b661688de4f) | ![6](https://github.com/aooiuu/any-reader/assets/28108111/afebc6dd-16d5-4521-9b9f-72432ad9cb13) |
-|                                            聚合搜索                                             |                                            规则列表                                             |                                            规则编辑                                             |
-| ![7](https://github.com/aooiuu/any-reader/assets/28108111/aa66ad97-2ce4-4533-b4b5-c4d9c36dccbb) | ![8](https://github.com/aooiuu/any-reader/assets/28108111/11f011e3-af9e-4921-9459-11094e8554c3) | ![9](https://github.com/aooiuu/any-reader/assets/28108111/dc53bb59-9d72-4594-8d3f-2dea5f208998) |
-
-> 图片仅供参考, 内容来源自网络, 本软件不提供任何内容
-
-### VSCode 插件
-
-<p align="left">
-  <a href="https://marketplace.visualstudio.com/items?itemName=aooiu.any-reader">
-    <img
-      src="https://img.shields.io/visual-studio-marketplace/v/aooiu.any-reader"
-      alt=""
-    />
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=any-reader-tomato.any-reader-tomato">
+    <img src="https://img.shields.io/visual-studio-marketplace/v/any-reader-tomato.any-reader-tomato" alt="Marketplace version" />
   </a>
-  <a href="https://marketplace.visualstudio.com/items?itemName=aooiu.any-reader">
-    <img
-      src="https://img.shields.io/visual-studio-marketplace/d/aooiu.any-reader"
-      alt=""
-    />
+  <a href="https://marketplace.visualstudio.com/items?itemName=any-reader-tomato.any-reader-tomato">
+    <img src="https://img.shields.io/visual-studio-marketplace/i/any-reader-tomato.any-reader-tomato" alt="Marketplace installs" />
   </a>
-    <a href="https://marketplace.visualstudio.com/items?itemName=aooiu.any-reader">
-    <img
-      src="https://img.shields.io/visual-studio-marketplace/i/aooiu.any-reader"
-      alt=""
-    />
+  <a href="https://github.com/Sunrisies/any-reader-tomato/blob/main/LICENSE">
+    <img src="https://img.shields.io/badge/license-GPL3-blue" alt="License" />
   </a>
 </p>
 
-[文档](https://aooiuu.github.io/any-reader/vsc/)
+[any-reader](https://github.com/aooiuu/any-reader) 的 VSCode 插件分支（番茄增强版）。在原版本地 TXT / EPUB 阅读能力的基础上，**内置番茄小说搜索、下载、章节更新**，安装后开箱即用，不需要单独启动服务，也不需要配置书源规则。
 
-<details>
-<summary>功能清单</summary>
+> 本仓库基于 [aooiuu/any-reader](https://github.com/aooiuu/any-reader)（GPL3），与原版市场扩展 `aooiu.any-reader` 相互独立，数据目录兼容（`~/.any-reader`）。
 
-- [x] 本地小说阅读
-  - [x] txt格式
-  - [x] epub格式
-  - [x] 小说章节识别
-- [x] 在线小说阅读
-- [x] 自定义书源规则
-- [x] 自定义热键
-- [x] 漫画
-- [x] 游戏
-- [x] 聚合搜索
-- [x] 发现页分类排行榜
-- [x] 侧边栏阅读
-- [x] 收藏
-- [x] 历史记录
-- [x] 支持编辑器直接打开 epub 文件
-- [x] 小说朗读
-- [x] 阅读进度保存
-- [x] 在线小说缓存
+## 新增功能
 
-</details>
+- **番茄小说搜索**：侧栏内直接搜索番茄小说，结果展示书名、作者、分类、章节数、字数、在读人数、评分、最新章节和简介；点击书名可展开完整详情
+- **一键下载**：内置番茄下载器 `book.exe`，点击下载自动拉起并托管进程，无需手动开服务
+- **下载进度**：番茄页与本地列表都显示实时进度（`更新中 120/560`），支持取消、失败提示
+- **本地书库管理**：
+  - 本地列表内置搜索框，按书名即时过滤
+  - **章节数对比**：`已下载 X 章 / 最新 Y 章`，有更新时显示 `可更新 +N 章` 和**更新**按钮
+  - 一键更新自动补下新增章节，完成后自动打开 EPUB
+  - 删除书籍时可选择**同时清理缓存目录**（`downloaded_chapters.jsonl`、封面等，释放空间）
+  - 阅读位置记忆：从阅读页返回本地列表时自动滚动到刚才打开的书并高亮
+  - 记住上次停留的首页 Tab（本地 / 收藏 / 历史）和搜索关键词
+- **旧书元数据补全**：没有 `status.json` 的旧 EPUB 也能补全 `book_id` 和已下载章数
+  - 本地章数：读取 EPUB 内 `chapter_*.xhtml` 章节文件数
+  - `book_id`：`status.json` → 下载历史日志 → 书名+作者搜索匹配（缓存到 `~/.any-reader/tomato-book-map.json`）
+  - 最新章数：番茄公开目录接口，结果本地缓存 10 分钟
+- **界面改版**：VSCode 侧栏全部页面统一为精致原生风，使用 VSCode 主题变量自动适配深浅主题；旧 `@vscode/webview-ui-toolkit` 组件替换为原生输入框、按钮、下拉框；底部工具栏带当前页高亮
 
-<details>
-<summary>预览</summary>
+## 安装
 
-|                                                搜索                                                 |                                              章节列表                                               |
-| :-------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------: |
-| ![image](https://github.com/aooiuu/any-reader/assets/28108111/f134196b-2943-4d91-937c-159940a44014) | ![image](https://github.com/aooiuu/any-reader/assets/28108111/ec23778a-d024-44a3-acfc-5d073aea3e8f) |
-|                                              文字阅读                                               |                                              漫画阅读                                               |
-| ![image](https://github.com/aooiuu/any-reader/assets/28108111/f331f5c9-3865-4bb2-a6e2-4c98ff0794ae) | ![image](https://github.com/aooiuu/any-reader/assets/28108111/41c0b214-c066-4b30-a3c4-02e4ab073440) |
-|                                                设置                                                 |                                                                                                     |
-| ![image](https://github.com/aooiuu/any-reader/assets/28108111/ad15fc5b-1d74-4298-a137-5c615fe6cbe8) |                                                                                                     |
+**方式一：从 Marketplace 安装（推荐）**
 
-</details>
+在 VSCode 扩展面板搜索 **Any Reader 番茄版**，或打开 [Marketplace 页面](https://marketplace.visualstudio.com/items?itemName=any-reader-tomato.any-reader-tomato) 点击 Install。
 
-### 网页端
+**方式二：本地 VSIX**
 
-> 网页端功能基本和桌面端一致
+从 [Releases](https://github.com/Sunrisies/any-reader-tomato/releases) 或本仓库构建 `any-reader-tomato-<version>.vsix` 后：
 
-[文档](https://aooiuu.github.io/any-reader/browser/)
-
- <img src="https://github.com/user-attachments/assets/c0f073fa-0f97-48ce-a6dd-ed352e46c4b0" width="400"/>
-
-```sh
-# 快速体验网页版, node >= 20
-# 建议从源码构建
-
-npm install -g any-reader@latest
-any-reader web -p 9999
+```powershell
+code --install-extension any-reader-tomato-1.12.0.vsix --force
 ```
 
-### Docker
+要求：VSCode `>= 1.68.0`；内置番茄下载器目前为 Windows 版 `book.exe`（随扩展打包）。
 
-[![docker version](https://img.shields.io/docker/v/aooiu/any-reader)](https://hub.docker.com/r/aooiu/any-reader)
-[![docker publish](https://img.shields.io/docker/pulls/aooiu/any-reader?label=docker%20pulls&logo=docker&style=flat-square)](https://hub.docker.com/r/aooiu/any-reader)
+## 使用说明
 
-[文档](https://aooiuu.github.io/any-reader/docker/)
+1. 安装后重启 VSCode，点击活动栏的 **any-reader** 图标打开侧栏
+2. **番茄小说**：点击底部栏书本图标（或命令面板执行 `any-reader: 番茄小说`），输入关键词回车搜索 → 点击书名看详情 → 点 **下载**
+3. 下载完成后会自动用内置 EPUB 阅读器打开；下载中的任务显示在番茄页顶部，可取消或删除记录
+4. **首页 → 本地**：查看本地书库，支持搜索、章节数对比、更新、删除（可选清理缓存）、打开本地目录
+5. **设置**：快捷键、阅读外观（字号/字重/行高/字距/段距/颜色/透明度）、本地书籍目录、清除缓存
 
-### 移动端
+> 说明：原版依赖书源规则的「搜索 / 大搜索 / 大发现页 / 规则」入口已从侧栏移除（没有规则时无法使用），命令面板里的 `any-reader: 搜索`、`any-reader: 发现页` 会打开番茄页。
 
-https://github.com/mabDc/eso
+## 数据与配置
+
+所有数据位于 `~/.any-reader`，与原版 any-reader 共用：
+
+| 路径 | 说明 |
+| --- | --- |
+| `local-book/` | 本地书籍（EPUB/TXT）及 `<book_id>/` 下载缓存 |
+| `config.vscode.json` | 阅读样式、快捷键、本地书目录等配置 |
+| `tomato/` | 番茄下载器数据目录（`config.yml`、`logs/`），默认 `save_path` 指向 `local-book` |
+| `tomato-book-map.json` | 旧书 `book_id` 补全缓存 |
+| `tomato-updates-cache.json` | 远端最新章数缓存 |
+
+扩展设置项（一般无需修改，内置 `book.exe` 与默认端口即可使用）：
+
+| 设置项 | 默认值 | 说明 |
+| --- | --- | --- |
+| `any-reader.tomato.exePath` | 空 | 留空使用扩展内置的 `resources/bin/book.exe`；填写则使用外部程序 |
+| `any-reader.tomato.dataDir` | 空 | 留空使用 `~/.any-reader/tomato` |
+| `any-reader.tomato.port` | `18423` | 内置下载器本地服务端口（仅监听 `127.0.0.1`） |
+| `any-reader.tomato.password` | 空 | 下载器服务密码，未设置时留空 |
+| `any-reader.tomato.configRecovery` | `trust` | 非交互启动时对 `config.yml` 的处理方式 |
+| `any-reader.tomato.autoStart` | `true` | 需要时自动启动内置下载器 |
+
+## 从源码构建
+
+环境：Node.js 20+、pnpm、Git。
+
+```bash
+pnpm install --ignore-scripts   # isolated-vm 等非必要原生模块可跳过脚本
+pnpm vscode:build               # 构建 web 界面 + 扩展宿主
+
+# 打包 vsix（自动备份并还原被 publish.cjs 改写的 package.json）
+node scripts/package-vscode.mjs any-reader-tomato-1.12.0.vsix
+
+# 发布到 Marketplace（需先设置 VSCE_PAT）
+node scripts/publish-vscode.mjs
+```
+
+## 目录结构（主要新增部分）
+
+```
+packages/vscode/
+  resources/bin/book.exe      # 内置番茄下载器（来自 Tomato-Novel-Downloader v2.5.2, MIT）
+  src/tomato/
+    client.ts                 # book.exe HTTP 客户端
+    server.ts                 # 子进程管理与配置解析
+    api.ts                    # webview 接口：搜索/下载/任务/删除/本地书等
+    updates.ts                # 本地章数/远端章数对比、旧书 book_id 补全
+packages/web/src/
+  pages/vscode/fanqie/        # 番茄搜索页
+  pages/vscode/home/Local.vue # 本地书库
+  assets/vscode-ui.scss       # 统一设计样式层
+scripts/
+  package-vscode.mjs          # 打包 vsix
+  publish-vscode.mjs          # 发布 Marketplace
+```
 
 ## 声明
 
-- 请大家支持正版, 所有资源来自网上, 该软件不参与任何制作, 上传, 储存等内容, 禁止传播违法资源
-- 该软件仅供学习交流使用, 禁止个人用于非法商业用途, 请于安装后 24 小时内删除
-- 该软件为空壳软件, 不带源, 自行研究
-- 软件文档所有图片仅做为演示, 如有侵权可以提交 [issues](https://github.com/aooiuu/any-reader/issues), 我看到后会删除
-- 以上部分文案来自 [ZyPlayer](https://github.com/Hiram-Wong/ZyPlayer/blob/main/README.md) 如侵权, 提 [issues](https://github.com/aooiuu/any-reader/issues), 我看到后会删除
-
-## 感谢
-
-- [eso](https://github.com/mabDc/eso)
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=aooiuu/any-reader&type=Date)](https://star-history.com/#aoouuu/any-reade&aooiuu/any-reader&Date)
-
-点个 `star` 可以关注更新动态, 也欢迎大家提交 `PR`.
-
-<!-- Badges -->
-
-[vsc-src]: https://img.shields.io/visual-studio-marketplace/v/aooiu.any-reader
-[vsc-href]: https://marketplace.visualstudio.com/items?itemName=aooiu.any-reader
-[npm-version-src]: https://img.shields.io/npm/v/@any-reader/core?style=flat&colorA=18181B&colorB=F0DB4F
-[npm-version-href]: https://npmjs.com/package/@any-reader/core
-[jsdocs-src]: https://img.shields.io/badge/jsDocs.io-reference-18181B?style=flat&colorA=18181B&colorB=F0DB4F
-[jsdocs-href]: https://www.jsdocs.io/package/@any-reader/core
-[satr-src]: https://img.shields.io/github/stars/aooiuu/any-reader
-[satr-href]: https://github.com/aooiuu/any-reader
-[issues-src]: https://img.shields.io/github/issues/aooiuu/any-reader
-[issues-href]: https://github.com/aooiuu/any-reader
+- 本分支基于 [aooiuu/any-reader](https://github.com/aooiuu/any-reader)，遵循 GPL3 许可证；内置的番茄下载器 `book.exe` 来自 [Tomato-Novel-Downloader](https://github.com/zhongbai2333/Tomato-Novel-Downloader)（MIT）。
+- 本软件不提供任何小说内容或书源规则，所有内容均来自第三方站点，仅供个人学习、研究和技术交流使用，请于 24 小时内自行卸载，勿作商业用途。
+- 使用本软件产生的任何后果由使用者自行承担，请遵守所在国家/地区的法律法规。
+- 原版完整用户协议及免责声明见 [aooiuu/any-reader](https://github.com/aooiuu/any-reader#readme)。
