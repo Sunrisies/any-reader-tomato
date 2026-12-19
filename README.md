@@ -41,6 +41,33 @@
 | 📖 阅读体验 | 本地 TXT / EPUB 阅读、EPUB 自定义编辑器、目录搜索、收藏、阅读历史、阅读样式与快捷键设置 |
 | ✨ 界面改版 | VSCode 侧栏全部页面统一为精致原生风，自动适配深浅主题；底部工具栏带当前页高亮 |
 
+### 界面预览
+
+以下是扩展在 VSCode 深色主题下的实际界面（展示用示例数据）：
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/fanqie-search.png" width="340" alt="番茄小说搜索页" /><br />
+      <sub>番茄搜索：结果卡片、评分/章数/在读徽标与下载任务</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/local-library.png" width="340" alt="本地书库" /><br />
+      <sub>本地书库：搜索、已下载/最新章节数对比与可更新徽标</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/local-updating.png" width="340" alt="本地书库更新中" /><br />
+      <sub>更新中：行内进度条、已下载章节数与取消按钮</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/settings.png" width="340" alt="设置页" /><br />
+      <sub>设置：快捷键、阅读外观、本地目录与缓存</sub>
+    </td>
+  </tr>
+</table>
+
 ### 和原版 any-reader 的关系
 
 - 数据目录完全兼容（`~/.any-reader`），已有的本地书、收藏、阅读设置可以直接复用

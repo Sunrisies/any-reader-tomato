@@ -72,6 +72,10 @@ code --install-extension any-reader-tomato-1.12.0.vsix --force
 
 ## 3. 番茄小说：搜索与下载
 
+<p align="center">
+  <img src="docs/screenshots/fanqie-search.png" width="360" alt="番茄小说搜索页" />
+</p>
+
 ### 搜索
 
 1. 点击底部工具栏的书本图标进入 **番茄小说** 页
@@ -102,6 +106,10 @@ code --install-extension any-reader-tomato-1.12.0.vsix --force
 ---
 
 ## 4. 本地书库
+
+<p align="center">
+  <img src="docs/screenshots/local-library.png" width="360" alt="本地书库" />
+</p>
 
 进入 **首页 → 本地**。
 
@@ -135,6 +143,10 @@ code --install-extension any-reader-tomato-1.12.0.vsix --force
 ---
 
 ## 5. 章节更新
+
+<p align="center">
+  <img src="docs/screenshots/local-updating.png" width="360" alt="本地书库更新中" />
+</p>
 
 ### 正常更新（有 `status.json` 缓存）
 
@@ -193,6 +205,10 @@ code --install-extension any-reader-tomato-1.12.0.vsix --force
 ---
 
 ## 8. 设置
+
+<p align="center">
+  <img src="docs/screenshots/settings.png" width="360" alt="设置页" />
+</p>
 
 点击底部齿轮进入设置页，分为三个区块，修改后自动保存到 `~/.any-reader/config.vscode.json`：
 

@@ -20,6 +20,19 @@
 
 > 📖 完整使用文档（界面说明、更新机制、数据备份、常见问题）：[USAGE.md](https://github.com/Sunrisies/any-reader-tomato/blob/main/USAGE.md)
 
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="https://raw.githubusercontent.com/Sunrisies/any-reader-tomato/main/docs/screenshots/fanqie-search.png" width="300" alt="番茄小说搜索页" /><br />
+      <sub>番茄搜索与下载任务</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="https://raw.githubusercontent.com/Sunrisies/any-reader-tomato/main/docs/screenshots/local-library.png" width="300" alt="本地书库" /><br />
+      <sub>本地书库与章节数对比</sub>
+    </td>
+  </tr>
+</table>
+
 ## 功能
 
 - **番茄小说搜索**：侧栏内搜索番茄小说，结果显示书名、作者、分类、章节数、字数、在读人数、评分、最新章节和简介，点击可看完整详情
