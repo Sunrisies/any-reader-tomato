@@ -1,17 +1,26 @@
 <template>
-  <div class="w-full">
-    <TreeItem v-for="item in historyStore.list" :key="item.url" :title="item.name" class="reader-node" @click="showChapter(item)">
-      <div class="flex items-center">
-        <div class="flex-1 overflow-hidden text-ellipsis whitespace-nowrap" :title="item.name">{{ item.name }}</div>
-        <div class="codicon codicon-close" title="删除" @click.stop="remove(item)"></div>
+  <div class="v-page">
+    <div v-if="!historyStore.list.length" class="v-empty">
+      <span class="codicon codicon-history"></span>
+      <div class="v-empty__title">还没有阅读历史</div>
+      <div>读过的章节会自动记录在这里</div>
+    </div>
+    <div v-else class="v-page__body">
+      <div class="v-list">
+        <div v-for="item in historyStore.list" :key="item.url" class="v-row">
+          <span class="codicon codicon-history v-row__icon"></span>
+          <span class="v-row__text" :title="item.name" @click="showChapter(item)">{{ item.name }}</span>
+          <button class="v-iconbtn v-iconbtn--sm v-iconbtn--danger v-row__action" title="删除" @click.stop="remove(item)">
+            <span class="codicon codicon-trash"></span>
+          </button>
+        </div>
       </div>
-    </TreeItem>
+    </div>
   </div>
 </template>
 
 <script setup>
 import { useHistoryStore } from '@/stores/history';
-import TreeItem from '@/components/vsc/TreeItem.vue';
 import { removeHistory } from '@/api';
 
 const router = useRouter();
@@ -36,18 +45,3 @@ async function remove(item) {
   historyStore.sync();
 }
 </script>
-
-<style scss>
-.reader-node {
-  .codicon-close {
-    display: none;
-    cursor: pointer;
-  }
-
-  &:hover {
-    .codicon-close {
-      display: block;
-    }
-  }
-}
-</style>

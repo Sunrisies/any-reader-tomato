@@ -1,13 +1,13 @@
 <template>
   <SettingRow :title="props.title">
-    <vscode-text-field
+    <input
+      class="v-input v-input--sm v-input--kbd"
       :value="modelValue"
-      class="w-full"
+      placeholder="按下快捷键"
       @input="(event: any) => (modelValue = event.target.value)"
       @keydown="keydown"
       @keyup="keyup"
-    >
-    </vscode-text-field>
+    />
   </SettingRow>
 </template>
 

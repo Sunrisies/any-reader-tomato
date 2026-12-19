@@ -1,7 +1,9 @@
 <template>
-  <div class="mb-10 flex flex-col px-10">
-    <div class="mb-5">{{ props.title }}</div>
-    <slot />
+  <div class="v-setting">
+    <div class="v-setting__label">{{ props.title }}</div>
+    <div class="v-setting__control">
+      <slot />
+    </div>
   </div>
 </template>
 

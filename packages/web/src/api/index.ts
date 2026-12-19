@@ -6,5 +6,6 @@ export * from './modules/resource-favorites';
 export * from './modules/resource-history';
 export * from './modules/resource-rule';
 export * from './modules/rule-manager';
+export * from './modules/tomato';
 export * from './modules/vsc';
 export * from './modules/web';

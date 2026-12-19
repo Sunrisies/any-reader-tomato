@@ -1,63 +1,60 @@
 <template>
-  <div class="h-full flex flex-col overflow-hidden p-8">
-    <div v-if="!loading" class="flex">
-      <div class="mr-2 h-full flex items-center vsc-toolbar-btn" @click="expand = !expand">
+  <div class="v-page">
+    <div class="v-searchpage__head">
+      <button class="v-iconbtn" :title="expand ? '收起筛选' : '展开筛选'" @click="expand = !expand">
         <span class="codicon" :class="[expand ? 'codicon-chevron-down' : 'codicon-chevron-right']"></span>
-      </div>
-      <div class="flex-1">
-        <vscode-text-field
-          class="w-full"
-          placeholder="按回车键搜索"
-          :value="searchText"
-          @input="(event:any) => (searchText = event.target.value)"
-          @keyup.enter="onSearch"
-        >
-          <!-- eslint-disable-next-line vue/no-deprecated-slot-attribute -->
-          <span slot="end" class="codicon codicon-search"></span>
-        </vscode-text-field>
-
-        <template v-if="expand">
-          <!-- 规则类型 -->
-          <vscode-dropdown class="w-full" :value="'' + contentType" @input="(event:any) => (contentType = +event.target.value)">
-            <vscode-option v-for="item in CONTENT_TYPES.filter((e) => e.value !== ContentType.GAME)" :key="item.value" :value="item.value">
-              {{ item.label }}
-            </vscode-option>
-          </vscode-dropdown>
-          <!-- filter -->
-          <vscode-dropdown class="mt-2 w-full" :value="'' + filterType" @input="(event:any) => (filterType = +event.target.value)">
-            <vscode-option :value="1">默认</vscode-option>
-            <vscode-option :value="2">包含关键字</vscode-option>
-          </vscode-dropdown>
-        </template>
-      </div>
-    </div>
-
-    <div v-else class="flex items-center">
-      <div v-if="runCount > 0" class="flex-1">
-        <div class="text-12 op-70">搜索中: {{ runCount }}/{{ total }}</div>
-      </div>
-      <vscode-button appearance="Secondary" @click="cancelSearch">取消</vscode-button>
-    </div>
-
-    <div v-if="!rulesStore.list.length" class="py-20 text-center">您还没有配置规则！无法使用搜索功能！</div>
-
-    <div class="mt-10 flex-1 overflow-auto">
-      <template v-for="item in displayList" :key="item.rule.id">
-        <div
-          class="h-22 flex cursor-pointer items-center text-[--foreground] lh-22 hover:bg-[--list-hoverBackground]"
-          @click="changeOpened(item.rule.id)"
-        >
-          <div class="flex flex-1 items-center overflow-hidden">
-            <i class="codicon mr-6" :class="[item.opened ? 'codicon-chevron-down' : 'codicon-chevron-right']"></i>
-            <div class="flex-1 overflow-hidden text-ellipsis whitespace-nowrap" :title="item.rule.name">{{ item.rule.name }}</div>
-          </div>
-          <span class="ml-6 op-70">{{ item.list.length }}</span>
+      </button>
+      <div class="flex-1 min-w-0">
+        <div class="v-search">
+          <span class="codicon codicon-search v-search__icon"></span>
+          <input v-model="searchText" class="v-input v-input--search" placeholder="输入书名或作者，回车搜索" spellcheck="false" @keyup.enter="onSearch" />
+          <button v-if="searchText" class="v-search__clear codicon codicon-close" title="清空" @click="searchText = ''"></button>
         </div>
-        <template v-if="item.opened">
-          <TreeItem v-for="(row, idx) in item.list" :key="idx" class="pl-22" :title="row.author" @click="getChapter(row, item.rule)">
-            {{ row.name }}
-          </TreeItem>
-        </template>
+        <div v-if="expand" class="v-searchpage__filters">
+          <select v-model.number="contentType" class="v-select" title="内容类型">
+            <option v-for="item in CONTENT_TYPES.filter((e) => e.value !== ContentType.GAME)" :key="item.value" :value="item.value">
+              {{ item.label }}
+            </option>
+          </select>
+          <select v-model.number="filterType" class="v-select" title="过滤方式">
+            <option :value="1">默认</option>
+            <option :value="2">只保留含关键字的</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="loading" class="v-searchpage__status">
+      <div class="v-spinner v-spinner--inline"></div>
+      <span class="flex-1">搜索中 {{ runCount }}/{{ total }}</span>
+      <button class="v-btn v-btn--secondary v-btn--xs" @click="cancelSearch">取消</button>
+    </div>
+
+    <div v-if="!rulesStore.list.length" class="v-empty">
+      <span class="codicon codicon-extensions"></span>
+      <div class="v-empty__title">还没有配置书源规则</div>
+      <div>配置规则后才能使用搜索功能</div>
+    </div>
+
+    <div v-else class="v-page__body">
+      <div v-if="!displayList.length && !loading" class="v-empty">
+        <span class="codicon codicon-search"></span>
+        <div class="v-empty__title">{{ searchText.trim() ? '没有找到结果' : '输入关键词开始搜索' }}</div>
+        <div v-if="!searchText.trim()">按回车后会并发搜索所有已启用的书源</div>
+      </div>
+
+      <template v-for="item in displayList" :key="item.rule.id">
+        <div class="v-group" @click="changeOpened(item.rule.id)">
+          <span class="codicon v-group__chevron" :class="[item.opened ? 'codicon-chevron-down' : 'codicon-chevron-right']"></span>
+          <span class="v-group__name" :title="item.rule.name">{{ item.rule.name }}</span>
+          <span class="v-group__count">{{ item.list.length }}</span>
+        </div>
+        <div v-if="item.opened" class="v-group__children">
+          <div v-for="(row, idx) in item.list" :key="idx" class="v-search-row" :title="row.name" @click="getChapter(row, item.rule)">
+            <span class="v-search-row__name">{{ row.name }}</span>
+            <span v-if="row.author" class="v-search-row__author">{{ row.author }}</span>
+          </div>
+        </div>
       </template>
     </div>
   </div>
@@ -65,7 +62,6 @@
 <script setup lang="tsx">
 import { ContentType } from '@any-reader/rule-utils';
 import { CONTENT_TYPES } from '@/constants';
-import TreeItem from '@/components/vsc/TreeItem.vue';
 import { useSearch } from '@/pages/common/search';
 import { useRulesStore } from '@/stores/rules';
 

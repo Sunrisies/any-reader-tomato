@@ -50,6 +50,13 @@ const router = createRouter({
           }
         },
         {
+          path: '/fanqie',
+          component: () => import('@/pages/vscode/fanqie/index.vue'),
+          meta: {
+            keepAlive: true
+          }
+        },
+        {
           path: '/vsc/rules',
           component: () => import('@/pages/vscode/rules/index.vsc.vue')
         },

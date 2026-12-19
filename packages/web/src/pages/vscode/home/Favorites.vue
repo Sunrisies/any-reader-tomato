@@ -1,17 +1,26 @@
 <template>
-  <div class="w-full">
-    <TreeItem v-for="item in favoritesStore.list" :key="item.url" :title="item.name" class="reader-node" @click="showChapter(item)">
-      <div class="flex items-center">
-        <div class="flex-1 overflow-hidden text-ellipsis whitespace-nowrap" :title="item.name">{{ item.name }}</div>
-        <div class="codicon codicon-close" title="删除" @click.stop="remove(item)"></div>
+  <div class="v-page">
+    <div v-if="!favoritesStore.list.length" class="v-empty">
+      <span class="codicon codicon-star-empty"></span>
+      <div class="v-empty__title">还没有收藏</div>
+      <div>在章节页点击「加入收藏」后会出现在这里</div>
+    </div>
+    <div v-else class="v-page__body">
+      <div class="v-list">
+        <div v-for="item in favoritesStore.list" :key="item.url" class="v-row">
+          <span class="codicon codicon-star v-row__icon"></span>
+          <span class="v-row__text" :title="item.name" @click="showChapter(item)">{{ item.name }}</span>
+          <button class="v-iconbtn v-iconbtn--sm v-iconbtn--danger v-row__action" title="删除" @click.stop="remove(item)">
+            <span class="codicon codicon-trash"></span>
+          </button>
+        </div>
       </div>
-    </TreeItem>
+    </div>
   </div>
 </template>
 
 <script setup>
 import { useFavoritesStore } from '@/stores/favorites';
-import TreeItem from '@/components/vsc/TreeItem.vue';
 
 const router = useRouter();
 const favoritesStore = useFavoritesStore();
@@ -35,18 +44,3 @@ async function remove(item) {
   });
 }
 </script>
-
-<style scss>
-.reader-node {
-  .codicon-close {
-    display: none;
-    cursor: pointer;
-  }
-
-  &:hover {
-    .codicon-close {
-      display: block;
-    }
-  }
-}
-</style>

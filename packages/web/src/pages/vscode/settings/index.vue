@@ -1,14 +1,38 @@
 <template>
-  <div>
-    <KeyboardShortcuts />
-    <ReadPage />
-    <SettingRow title="本地书籍目录">
-      <vscode-text-field :value="settingStore.data.bookDir" class="w-full" @input="(event) => (settingStore.data.bookDir = event.target.value)">
-      </vscode-text-field>
-    </SettingRow>
-    <SettingRow title="缓存">
-      <vscode-button @click="clearCache">删除缓存</vscode-button>
-    </SettingRow>
+  <div class="v-page">
+    <div class="v-page__body v-settings">
+      <section class="v-section">
+        <div class="v-section__title">
+          <span class="codicon codicon-keyboard"></span>
+          快捷键
+        </div>
+        <KeyboardShortcuts />
+      </section>
+
+      <section class="v-section">
+        <div class="v-section__title">
+          <span class="codicon codicon-book"></span>
+          阅读外观
+        </div>
+        <ReadPage />
+      </section>
+
+      <section class="v-section">
+        <div class="v-section__title">
+          <span class="codicon codicon-folder"></span>
+          本地与缓存
+        </div>
+        <SettingRow title="本地书籍目录">
+          <input v-model="settingStore.data.bookDir" class="v-input v-input--sm" spellcheck="false" />
+        </SettingRow>
+        <SettingRow title="缓存">
+          <button class="v-btn v-btn--secondary v-btn--sm" @click="clearCache">
+            <span class="codicon codicon-trash"></span>
+            清除缓存
+          </button>
+        </SettingRow>
+      </section>
+    </div>
   </div>
 </template>
 

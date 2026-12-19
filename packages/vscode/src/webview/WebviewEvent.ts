@@ -10,6 +10,7 @@ import { createApp } from '@any-reader/shared';
 import { createAdapter } from '../utils/easyPostMessage';
 import { CONFIG_PATH } from '../constants';
 import { Logger } from '../Logger';
+import { registerTomatoApi } from '../tomato/api';
 
 export class WebviewEvent {
   private _pm!: EasyPostMessage;
@@ -50,6 +51,7 @@ export class WebviewEvent {
     });
 
     await app.useApi(this._pm.answer.bind(this._pm));
+    registerTomatoApi(this._pm);
     return this;
   }
 

@@ -1,41 +1,40 @@
 <template>
-  <div class="h-full w-full flex flex-col overflow-hidden">
-    <div class="p-10">
-      <vscode-dropdown placeholder="全部规则" class="w-full" :value="'' + contentType" @input="(event) => (contentType = +event.target.value)">
-        <vscode-option v-for="item in CONTENT_TYPES" :key="item.value" :value="item.value">
+  <div class="v-page">
+    <div class="v-rules__head">
+      <select v-model="contentType" class="v-select" title="按内容类型筛选">
+        <option :value="null">全部规则</option>
+        <option v-for="item in CONTENT_TYPES" :key="item.value" :value="item.value">
           {{ item.label }}
-        </vscode-option>
-        <vscode-option :value="null"> 全部规则 </vscode-option>
-      </vscode-dropdown>
+        </option>
+      </select>
     </div>
-    <div class="flex-1 overflow-auto">
-      <template v-if="rulesStore.list.length">
-        <TreeItem v-for="item in rules" :key="item.id">
-          <div class="reader-node flex items-center">
-            <div class="flex-1 overflow-hidden text-ellipsis whitespace-nowrap" :title="item.name">{{ item.name }}</div>
-            <div
-              class="codicon codicon-link-external"
-              @click.stop="executeCommand({ command: 'any-reader.openUrl', data: ['/iframe?url=' + item.host] })"
-            ></div>
-          </div>
-        </TreeItem>
-      </template>
-      <div v-else class="my-10 h-full flex flex-col items-center justify-center px-10" @drop="dropRules.drop" @dragover.prevent @dragenter.prevent>
-        <div v-if="dropRules.loading.value">导入中...</div>
-        <div v-else>
-          您还没有配置规则
-          <!-- ,把规则文件拖动到这里快速导入,或者 -->
-          <vscode-link @click="executeCommand({ command: 'any-reader.home' })">打开规则编辑页面</vscode-link>
-        </div>
+
+    <div v-if="!rulesStore.list.length" class="v-empty" @drop="dropRules.drop" @dragover.prevent @dragenter.prevent>
+      <span class="codicon codicon-extensions"></span>
+      <div class="v-empty__title">{{ dropRules.loading.value ? '导入中…' : '还没有配置规则' }}</div>
+      <div>把规则文件拖到这里可以快速导入</div>
+      <button class="v-btn v-btn--primary v-btn--sm mt-1" @click="executeCommand({ command: 'any-reader.openUrl', data: ['/rules'] })">打开规则编辑页面</button>
+    </div>
+
+    <div v-else class="v-rules__list">
+      <div v-for="item in rules" :key="item.id" class="v-rule-item">
+        <span class="codicon codicon-globe" style="opacity: 0.5; font-size: 13px"></span>
+        <span class="v-rule-item__name" :title="item.name">{{ item.name }}</span>
+        <button
+          class="v-iconbtn v-iconbtn--sm v-rule-item__action"
+          title="打开站点"
+          @click.stop="executeCommand({ command: 'any-reader.openUrl', data: ['/iframe?url=' + item.host] })"
+        >
+          <span class="codicon codicon-link-external"></span>
+        </button>
       </div>
     </div>
-    <div class="flex justify-between">
-      <TreeItem @click="executeCommand({ command: 'any-reader.home' })">
-        <div class="flex items-center"><i class="codicon codicon-surround-with mr-2"></i>编辑规则</div>
-      </TreeItem>
-      <!-- <TreeItem @click="executeCommand({ command: 'any-reader.editBookSource' })">
-        <div class="flex items-center justify-end"><i class="codicon codicon-folder-opened mr-2"></i>打开</div>
-      </TreeItem> -->
+
+    <div class="v-actionbar">
+      <button class="v-btn v-btn--ghost" @click="executeCommand({ command: 'any-reader.openUrl', data: ['/rules'] })">
+        <span class="codicon codicon-edit"></span>
+        编辑规则
+      </button>
     </div>
   </div>
 </template>
@@ -43,7 +42,6 @@
 <script setup>
 import { CONTENT_TYPES } from '@/constants';
 import { useRulesStore } from '@/stores/rules';
-import TreeItem from '@/components/vsc/TreeItem.vue';
 import { executeCommand } from '@/api/modules/vsc';
 import { useDropRules } from '@/hooks/useDropRules';
 
@@ -58,18 +56,3 @@ const rules = computed(() => {
   return rulesStore.list.filter((e) => e.contentType === contentType.value);
 });
 </script>
-
-<style lang="scss">
-.reader-node {
-  .codicon {
-    display: none;
-    cursor: pointer;
-  }
-
-  &:hover {
-    .codicon {
-      display: block;
-    }
-  }
-}
-</style>

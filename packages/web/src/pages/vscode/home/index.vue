@@ -1,10 +1,11 @@
 <template>
-  <div class="h-full w-full flex flex-col">
-    <vscode-panels>
-      <vscode-panel-tab v-for="(nav, idx) in navs" :id="nav.title" :key="nav.title" @click="activeNavIdx = idx">{{ nav.title }}</vscode-panel-tab>
-      <vscode-panel-view v-for="nav in navs" :id="nav.title" :key="nav.title" class="hidden"></vscode-panel-view>
-    </vscode-panels>
-    <div class="flex-1 overflow-auto">
+  <div class="v-page">
+    <div class="v-tabs">
+      <button v-for="(nav, idx) in navs" :key="nav.title" class="v-tab" :class="{ 'is-active': activeNavIdx === idx }" @click="activeNavIdx = idx">
+        {{ nav.title }}
+      </button>
+    </div>
+    <div class="flex-1 min-h-0 overflow-hidden">
       <component :is="navs[activeNavIdx].component" />
     </div>
   </div>
@@ -21,7 +22,15 @@ const navs = [
   { title: '历史', component: History }
 ];
 
-const activeNavIdx = ref(0);
-</script>
+const TAB_STORAGE_KEY = 'any-reader:home-tab';
+const savedTab = Number(sessionStorage.getItem(TAB_STORAGE_KEY) || 0);
+const activeNavIdx = ref(savedTab >= 0 && savedTab < navs.length ? savedTab : 0);
 
-<style></style>
+watch(activeNavIdx, (idx) => {
+  try {
+    sessionStorage.setItem(TAB_STORAGE_KEY, String(idx));
+  } catch {
+    // ignore
+  }
+});
+</script>

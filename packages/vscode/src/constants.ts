@@ -8,7 +8,8 @@ export enum COMMANDS {
   home = 'any-reader.home',
   openUrl = 'any-reader.openUrl',
   openFile = 'any-reader.openFile',
-  setTitle = 'any-reader.setTitle'
+  setTitle = 'any-reader.setTitle',
+  tomato = 'any-reader.tomato'
 }
 
 export const ROOT_PATH = path.join(os.homedir(), '.any-reader');

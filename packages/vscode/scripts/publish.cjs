@@ -24,7 +24,7 @@ async function publish() {
   const pkgPath = join(root, 'package.json');
   const rawJSON = await fs.readFile(pkgPath, 'utf-8');
   const pkg = JSON.parse(rawJSON);
-  pkg.name = 'any-reader';
+  pkg.name = 'any-reader-tomato';
 
   if (pkg.version.includes('-')) {
     // 非正式版

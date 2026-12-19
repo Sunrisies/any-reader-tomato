@@ -4,12 +4,16 @@ import { COMMANDS } from './constants';
 import { webviewProvider } from './sidebar/webviewProvider';
 import { WebView } from './webview';
 import { CustomEditorProvider } from './editorProvider/CustomEditorProvider';
+import { tomatoServer } from './tomato/server';
+import { disposeTomatoApi } from './tomato/api';
 
 class App {
   private webView!: WebView;
 
   async activate(context: vscode.ExtensionContext) {
     this.webView = new WebView(context);
+    tomatoServer.setExtensionPath(context.extensionPath);
+    tomatoServer.logConfig('activate');
 
     // 注册命令
     const registerCommand = vscode.commands.registerCommand;
@@ -20,7 +24,8 @@ class App {
       registerCommand(COMMANDS.openUrl, this.openUrl, this),
       registerCommand(COMMANDS.openFile, this.openFile, this),
       registerCommand(COMMANDS.setTitle, this.setTitle, this),
-      registerCommand(COMMANDS.home, () => this.webView.navigateTo('/rules'), this.webView)
+      registerCommand(COMMANDS.tomato, () => this.webView.navigateTo('/fanqie'), this.webView),
+      registerCommand(COMMANDS.home, () => this.webView.navigateTo('/home'), this.webView)
     ].forEach((command) => context.subscriptions.push(command));
 
     // 侧边栏 - webview
@@ -34,14 +39,19 @@ class App {
     });
   }
 
-  // 搜索
-  async searchBook() {
-    this.webView.navigateTo('/search');
+  deactivate() {
+    disposeTomatoApi();
+    tomatoServer.dispose();
   }
 
-  // 发现页
+  // 搜索: 没有配置书源规则时, 原规则搜索用不了, 统一进入内置番茄搜索页
+  async searchBook() {
+    this.webView.navigateTo('/fanqie');
+  }
+
+  // 发现页: 同样依赖书源规则, 没有规则时进入内置番茄搜索页
   discover() {
-    this.webView.navigateTo('/category');
+    this.webView.navigateTo('/fanqie');
   }
 
   // 打开链接

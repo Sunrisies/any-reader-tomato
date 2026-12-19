@@ -6,4 +6,7 @@ export async function activate(context: ExtensionContext) {
   app.activate(context);
 }
 
-export function deactivate() {}
+export async function deactivate() {
+  const { app } = await import('./App');
+  app.deactivate();
+}

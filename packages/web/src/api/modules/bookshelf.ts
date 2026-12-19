@@ -18,3 +18,12 @@ export function openDir() {
     url: 'bookshelf/open-dir'
   });
 }
+
+// 删除本地书(宿主会二次确认)
+export function deleteLocalBook(path: string) {
+  return request({
+    method: 'post',
+    url: 'bookshelf/delete',
+    data: { path }
+  });
+}

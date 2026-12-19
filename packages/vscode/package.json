@@ -1,19 +1,18 @@
 {
-  "name": "@any-reader/vscode",
-  "displayName": "any-reader",
-  "description": "摸鱼,自定义规则多站点聚合搜索阅读小说、漫画。包含JS规则解析库和VSCode插件。支持本地小说 TXT、EPUB",
+  "name": "any-reader-tomato",
+  "displayName": "Any Reader 番茄版",
+  "description": "any-reader 番茄增强版：内置番茄小说搜索、下载、章节更新，支持本地 TXT、EPUB 阅读",
   "icon": "resources/icon.png",
-  "version": "1.11.12",
-  "publisher": "aooiu",
+  "version": "1.12.0",
+  "publisher": "any-reader-tomato",
   "private": true,
-  "qna": "https://github.com/aooiuu/any-reader/issues",
+  "qna": "https://github.com/Sunrisies/any-reader-tomato/issues",
   "bugs": {
-    "url": "https://github.com/aooiuu/any-reader/issues",
-    "email": "aooiu@qq.com"
+    "url": "https://github.com/Sunrisies/any-reader-tomato/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/aooiuu/any-reader"
+    "url": "https://github.com/Sunrisies/any-reader-tomato"
   },
   "keywords": [
     "阅读",
@@ -71,6 +70,12 @@
         "command": "any-reader.openFile",
         "title": "打开文件",
         "category": "any-reader"
+      },
+      {
+        "command": "any-reader.tomato",
+        "title": "番茄小说",
+        "icon": "$(book)",
+        "category": "any-reader"
       }
     ],
     "viewsContainers": {
@@ -124,6 +129,41 @@
             ],
             "default": "Off",
             "description": "修改此配置后需要重启VSCode才会生效"
+          },
+          "any-reader.tomato.exePath": {
+            "type": "string",
+            "default": "",
+            "description": "番茄下载器 book.exe 的完整路径，例如 E:\\software\\book.exe"
+          },
+          "any-reader.tomato.dataDir": {
+            "type": "string",
+            "default": "",
+            "description": "番茄下载器的数据目录（config.yml 与 logs 所在目录），留空则使用 exe 所在目录"
+          },
+          "any-reader.tomato.port": {
+            "type": "number",
+            "default": 18423,
+            "description": "番茄下载器本地服务端口，需与 book.exe --server 的监听端口一致"
+          },
+          "any-reader.tomato.password": {
+            "type": "string",
+            "default": "",
+            "description": "番茄下载器服务密码，未设置密码时留空"
+          },
+          "any-reader.tomato.configRecovery": {
+            "type": "string",
+            "enum": [
+              "trust",
+              "defaults",
+              ""
+            ],
+            "default": "trust",
+            "description": "book.exe 非交互启动时对 config.yml 的处理方式：trust 使用现有配置（推荐），defaults 临时用默认配置，留空则不传该参数"
+          },
+          "any-reader.tomato.autoStart": {
+            "type": "boolean",
+            "default": true,
+            "description": "打开番茄页时自动启动 book.exe --server"
           }
         }
       }
