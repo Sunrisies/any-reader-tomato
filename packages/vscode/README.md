@@ -18,6 +18,8 @@
 
 基于 [any-reader](https://github.com/aooiuu/any-reader) 的 VSCode 插件分支（番茄增强版）。在本地 TXT / EPUB 阅读能力之上，**内置番茄小说搜索、下载、章节更新**，安装即用，不需要单独启动服务或配置书源规则。
 
+> 📖 完整使用文档（界面说明、更新机制、数据备份、常见问题）：[USAGE.md](https://github.com/Sunrisies/any-reader-tomato/blob/main/USAGE.md)
+
 ## 功能
 
 - **番茄小说搜索**：侧栏内搜索番茄小说，结果显示书名、作者、分类、章节数、字数、在读人数、评分、最新章节和简介，点击可看完整详情

@@ -1,129 +1,127 @@
 # Any Reader 番茄版
 
 <p align="center">
-  <img src="packages/vscode/resources/icon.png" width="128" alt="Any Reader 番茄版" />
+  <img src="packages/vscode/resources/icon.png" width="140" alt="Any Reader 番茄版" />
+</p>
+
+<p align="center">
+  <strong>在 VSCode 里搜番茄、下番茄、读番茄 —— 开箱即用</strong>
 </p>
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=any-reader-tomato.any-reader-tomato">
-    <img src="https://img.shields.io/visual-studio-marketplace/v/any-reader-tomato.any-reader-tomato" alt="Marketplace version" />
+    <img src="https://img.shields.io/visual-studio-marketplace/v/any-reader-tomato.any-reader-tomato?label=marketplace" alt="Marketplace version" />
   </a>
   <a href="https://marketplace.visualstudio.com/items?itemName=any-reader-tomato.any-reader-tomato">
     <img src="https://img.shields.io/visual-studio-marketplace/i/any-reader-tomato.any-reader-tomato" alt="Marketplace installs" />
   </a>
   <a href="https://github.com/Sunrisies/any-reader-tomato/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/license-GPL3-blue" alt="License" />
+    <img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License GPL-3.0" />
+  </a>
+  <a href="USAGE.md">
+    <img src="https://img.shields.io/badge/docs-使用文档-2ea44f" alt="使用文档" />
   </a>
 </p>
 
-[any-reader](https://github.com/aooiuu/any-reader) 的 VSCode 插件分支（番茄增强版）。在原版本地 TXT / EPUB 阅读能力的基础上，**内置番茄小说搜索、下载、章节更新**，安装后开箱即用，不需要单独启动服务，也不需要配置书源规则。
+---
 
-> 本仓库基于 [aooiuu/any-reader](https://github.com/aooiuu/any-reader)（GPL3），与原版市场扩展 `aooiu.any-reader` 相互独立，数据目录兼容（`~/.any-reader`）。
+**Any Reader 番茄版** 是基于 [any-reader](https://github.com/aooiuu/any-reader) 的 VSCode 扩展分支。它在原版本地 TXT / EPUB 阅读能力之上，内置了番茄小说下载器，把 **搜索 → 下载 → 阅读 → 章节更新** 整条流程搬进了 VSCode 侧栏，不需要单独安装软件，也不需要配置书源规则。
 
-## 新增功能
+> 📖 完整图文步骤、配置项和常见问题请见 **[使用文档 USAGE.md](USAGE.md)**。
 
-- **番茄小说搜索**：侧栏内直接搜索番茄小说，结果展示书名、作者、分类、章节数、字数、在读人数、评分、最新章节和简介；点击书名可展开完整详情
-- **一键下载**：内置番茄下载器 `book.exe`，点击下载自动拉起并托管进程，无需手动开服务
-- **下载进度**：番茄页与本地列表都显示实时进度（`更新中 120/560`），支持取消、失败提示
-- **本地书库管理**：
-  - 本地列表内置搜索框，按书名即时过滤
-  - **章节数对比**：`已下载 X 章 / 最新 Y 章`，有更新时显示 `可更新 +N 章` 和**更新**按钮
-  - 一键更新自动补下新增章节，完成后自动打开 EPUB
-  - 删除书籍时可选择**同时清理缓存目录**（`downloaded_chapters.jsonl`、封面等，释放空间）
-  - 阅读位置记忆：从阅读页返回本地列表时自动滚动到刚才打开的书并高亮
-  - 记住上次停留的首页 Tab（本地 / 收藏 / 历史）和搜索关键词
-- **旧书元数据补全**：没有 `status.json` 的旧 EPUB 也能补全 `book_id` 和已下载章数
-  - 本地章数：读取 EPUB 内 `chapter_*.xhtml` 章节文件数
-  - `book_id`：`status.json` → 下载历史日志 → 书名+作者搜索匹配（缓存到 `~/.any-reader/tomato-book-map.json`）
-  - 最新章数：番茄公开目录接口，结果本地缓存 10 分钟
-- **界面改版**：VSCode 侧栏全部页面统一为精致原生风，使用 VSCode 主题变量自动适配深浅主题；旧 `@vscode/webview-ui-toolkit` 组件替换为原生输入框、按钮、下拉框；底部工具栏带当前页高亮
+## 功能亮点
+
+| 模块 | 能力 |
+| --- | --- |
+| 🔍 番茄搜索 | 按书名/作者搜索，结果直接显示分类、章节数、字数、在读人数、评分、最新章节和简介；点开可看完整详情 |
+| 📥 一键下载 | 内置番茄下载器 `book.exe`，自动拉起托管；任务进度实时显示，可取消、可删除记录；下载完成自动用内置阅读器打开 |
+| 📚 本地书库 | 内置搜索框即时过滤；每本书显示 `已下载 X 章 / 最新 Y 章` 与 `可更新 +N 章` |
+| 🔄 章节更新 | 一键增量更新新增章节，行内显示更新进度；旧书自动补全 `book_id` 与已下载章数 |
+| 🗑️ 删除清理 | 删除书籍时可选同时清理 `<book_id>/` 下载缓存目录，释放磁盘空间 |
+| 📖 阅读体验 | 本地 TXT / EPUB 阅读、EPUB 自定义编辑器、目录搜索、收藏、阅读历史、阅读样式与快捷键设置 |
+| ✨ 界面改版 | VSCode 侧栏全部页面统一为精致原生风，自动适配深浅主题；底部工具栏带当前页高亮 |
+
+### 和原版 any-reader 的关系
+
+- 数据目录完全兼容（`~/.any-reader`），已有的本地书、收藏、阅读设置可以直接复用
+- 原版依赖书源规则的「搜索 / 大搜索 / 大发现页 / 规则」入口已从侧栏移除（没有规则时无法使用）；命令面板的 `any-reader: 搜索`、`any-reader: 发现页` 会打开番茄页
+- 扩展 ID 独立：`any-reader-tomato.any-reader-tomato`，可与原版 `aooiu.any-reader` 区分开
 
 ## 安装
 
-**方式一：从 Marketplace 安装（推荐）**
+**从 Marketplace 安装（推荐）**
 
-在 VSCode 扩展面板搜索 **Any Reader 番茄版**，或打开 [Marketplace 页面](https://marketplace.visualstudio.com/items?itemName=any-reader-tomato.any-reader-tomato) 点击 Install。
+在 VSCode 扩展面板搜索 **Any Reader 番茄版**，或打开：
 
-**方式二：本地 VSIX**
+👉 https://marketplace.visualstudio.com/items?itemName=any-reader-tomato.any-reader-tomato
 
-从 [Releases](https://github.com/Sunrisies/any-reader-tomato/releases) 或本仓库构建 `any-reader-tomato-<version>.vsix` 后：
+**从 VSIX 安装**
 
 ```powershell
 code --install-extension any-reader-tomato-1.12.0.vsix --force
 ```
 
-要求：VSCode `>= 1.68.0`；内置番茄下载器目前为 Windows 版 `book.exe`（随扩展打包）。
+安装/升级/卸载后请**完全重启 VSCode**。内置番茄下载器为 Windows 版，番茄下载相关功能目前仅支持 Windows 上的 VSCode；本地 TXT/EPUB 阅读不受平台限制。
 
-## 使用说明
+## 快速开始
 
-1. 安装后重启 VSCode，点击活动栏的 **any-reader** 图标打开侧栏
-2. **番茄小说**：点击底部栏书本图标（或命令面板执行 `any-reader: 番茄小说`），输入关键词回车搜索 → 点击书名看详情 → 点 **下载**
-3. 下载完成后会自动用内置 EPUB 阅读器打开；下载中的任务显示在番茄页顶部，可取消或删除记录
-4. **首页 → 本地**：查看本地书库，支持搜索、章节数对比、更新、删除（可选清理缓存）、打开本地目录
-5. **设置**：快捷键、阅读外观（字号/字重/行高/字距/段距/颜色/透明度）、本地书籍目录、清除缓存
+```text
+1. 重启 VSCode → 点击活动栏 any-reader 图标打开侧栏
+2. 点底部书本图标 → 番茄小说
+3. 输入书名或作者 → 回车搜索 → 点击书名看详情 → 点「下载」
+4. 下载中任务卡片显示进度（可取消）；完成后自动打开 EPUB 阅读
+5. 点底部首页图标 → 本地：搜索本地书、查看章节数对比、点「更新」补新章
+```
 
-> 说明：原版依赖书源规则的「搜索 / 大搜索 / 大发现页 / 规则」入口已从侧栏移除（没有规则时无法使用），命令面板里的 `any-reader: 搜索`、`any-reader: 发现页` 会打开番茄页。
+更详细的界面说明、更新机制、删除清理、数据备份和故障排查，请看 **[USAGE.md](USAGE.md)**。
 
 ## 数据与配置
 
-所有数据位于 `~/.any-reader`，与原版 any-reader 共用：
+所有数据保存在 `~/.any-reader`（Windows：`C:\Users\<用户名>\.any-reader`），与原版 any-reader 共用：
 
-| 路径 | 说明 |
-| --- | --- |
-| `local-book/` | 本地书籍（EPUB/TXT）及 `<book_id>/` 下载缓存 |
-| `config.vscode.json` | 阅读样式、快捷键、本地书目录等配置 |
-| `tomato/` | 番茄下载器数据目录（`config.yml`、`logs/`），默认 `save_path` 指向 `local-book` |
-| `tomato-book-map.json` | 旧书 `book_id` 补全缓存 |
-| `tomato-updates-cache.json` | 远端最新章数缓存 |
+```text
+~/.any-reader/
+├─ local-book/                 # 本地书籍（EPUB/TXT）及 <book_id>/ 下载缓存
+├─ config.vscode.json         # 阅读样式、快捷键、本地目录
+├─ data.db                     # 原版规则/收藏/历史数据库
+├─ tomato/                     # 内置下载器数据目录（config.yml、logs）
+├─ tomato-book-map.json        # 旧书 book_id 补全缓存
+├─ tomato-updates-cache.json   # 远端最新章数缓存
+└─ tomato.json                 # 可选兜底配置
+```
 
-扩展设置项（一般无需修改，内置 `book.exe` 与默认端口即可使用）：
-
-| 设置项 | 默认值 | 说明 |
-| --- | --- | --- |
-| `any-reader.tomato.exePath` | 空 | 留空使用扩展内置的 `resources/bin/book.exe`；填写则使用外部程序 |
-| `any-reader.tomato.dataDir` | 空 | 留空使用 `~/.any-reader/tomato` |
-| `any-reader.tomato.port` | `18423` | 内置下载器本地服务端口（仅监听 `127.0.0.1`） |
-| `any-reader.tomato.password` | 空 | 下载器服务密码，未设置时留空 |
-| `any-reader.tomato.configRecovery` | `trust` | 非交互启动时对 `config.yml` 的处理方式 |
-| `any-reader.tomato.autoStart` | `true` | 需要时自动启动内置下载器 |
+一般**无需修改任何设置**：内置 `book.exe` 自动使用，默认端口 `18423` 仅监听 `127.0.0.1`。如需自定义可修改 `any-reader.tomato.*` 配置项（见 [USAGE.md 第 10 节](USAGE.md#10-扩展配置项)）。
 
 ## 从源码构建
 
 环境：Node.js 20+、pnpm、Git。
 
 ```bash
-pnpm install --ignore-scripts   # isolated-vm 等非必要原生模块可跳过脚本
-pnpm vscode:build               # 构建 web 界面 + 扩展宿主
+pnpm install --ignore-scripts        # isolated-vm 等非必要原生模块可跳过脚本
+pnpm vscode:build                    # 构建 web 界面 + 扩展宿主
 
-# 打包 vsix（自动备份并还原被 publish.cjs 改写的 package.json）
+# 打包 VSIX（自动备份并还原被 publish.cjs 改写的 package.json）
 node scripts/package-vscode.mjs any-reader-tomato-1.12.0.vsix
 
-# 发布到 Marketplace（需先设置 VSCE_PAT）
+# 发布到 Marketplace（需先设置环境变量 VSCE_PAT）
 node scripts/publish-vscode.mjs
 ```
 
-## 目录结构（主要新增部分）
+主要新增代码：
 
-```
-packages/vscode/
-  resources/bin/book.exe      # 内置番茄下载器（来自 Tomato-Novel-Downloader v2.5.2, MIT）
-  src/tomato/
-    client.ts                 # book.exe HTTP 客户端
-    server.ts                 # 子进程管理与配置解析
-    api.ts                    # webview 接口：搜索/下载/任务/删除/本地书等
-    updates.ts                # 本地章数/远端章数对比、旧书 book_id 补全
-packages/web/src/
-  pages/vscode/fanqie/        # 番茄搜索页
-  pages/vscode/home/Local.vue # 本地书库
-  assets/vscode-ui.scss       # 统一设计样式层
-scripts/
-  package-vscode.mjs          # 打包 vsix
-  publish-vscode.mjs          # 发布 Marketplace
+```text
+packages/vscode/src/tomato/        # 番茄下载器客户端、进程管理、API、章节更新检测
+packages/vscode/resources/bin/     # 内置 book.exe
+packages/web/src/pages/vscode/fanqie/   # 番茄搜索页
+packages/web/src/pages/vscode/home/Local.vue  # 本地书库
+packages/web/src/assets/vscode-ui.scss  # 统一设计样式层
+scripts/package-vscode.mjs / publish-vscode.mjs
 ```
 
-## 声明
+## 许可与声明
 
-- 本分支基于 [aooiuu/any-reader](https://github.com/aooiuu/any-reader)，遵循 GPL3 许可证；内置的番茄下载器 `book.exe` 来自 [Tomato-Novel-Downloader](https://github.com/zhongbai2333/Tomato-Novel-Downloader)（MIT）。
-- 本软件不提供任何小说内容或书源规则，所有内容均来自第三方站点，仅供个人学习、研究和技术交流使用，请于 24 小时内自行卸载，勿作商业用途。
-- 使用本软件产生的任何后果由使用者自行承担，请遵守所在国家/地区的法律法规。
-- 原版完整用户协议及免责声明见 [aooiuu/any-reader](https://github.com/aooiuu/any-reader#readme)。
+- 基于 [aooiuu/any-reader](https://github.com/aooiuu/any-reader)，遵循 **GPL3**
+- 内置番茄下载器 `book.exe` 来自 [Tomato-Novel-Downloader](https://github.com/zhongbai2333/Tomato-Novel-Downloader)（**MIT**）
+- 本扩展不提供任何内容或书源规则，所有内容均来自第三方站点；仅供个人学习、研究和技术交流使用，请于 24 小时内自行卸载，勿作商业用途
+- 使用本扩展产生的任何后果由使用者自行承担，请遵守所在国家/地区的法律法规
+- 原版完整用户协议及免责声明见 [aooiuu/any-reader](https://github.com/aooiuu/any-reader#readme)
