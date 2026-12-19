@@ -3,7 +3,7 @@
   "displayName": "Any Reader 番茄版",
   "description": "any-reader 番茄增强版：内置番茄小说搜索、下载、章节更新，支持本地 TXT、EPUB 阅读",
   "icon": "resources/icon.png",
-  "version": "1.12.0",
+  "version": "1.12.1",
   "publisher": "any-reader-tomato",
   "private": true,
   "qna": "https://github.com/Sunrisies/any-reader-tomato/issues",

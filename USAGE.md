@@ -1,6 +1,6 @@
 # Any Reader 番茄版 · 使用文档
 
-> 适用版本：**1.12.0** ｜ 扩展 ID：`any-reader-tomato.any-reader-tomato` ｜ [Marketplace 页面](https://marketplace.visualstudio.com/items?itemName=any-reader-tomato.any-reader-tomato)
+> 适用版本：**1.12.1** ｜ 扩展 ID：`any-reader-tomato.any-reader-tomato` ｜ [Marketplace 页面](https://marketplace.visualstudio.com/items?itemName=any-reader-tomato.any-reader-tomato)
 
 Any Reader 番茄版是基于 [any-reader](https://github.com/aooiuu/any-reader) 的 VSCode 扩展分支。它在原版本地 TXT / EPUB 阅读能力的基础上，内置了番茄小说的搜索、下载和章节更新，安装后开箱即用。
 
@@ -32,7 +32,7 @@ Any Reader 番茄版是基于 [any-reader](https://github.com/aooiuu/any-reader)
 ### 从 VSIX 安装
 
 ```powershell
-code --install-extension any-reader-tomato-1.12.0.vsix --force
+code --install-extension any-reader-tomato-1.12.1.vsix --force
 ```
 
 安装、升级或卸载扩展后，**请完全重启一次 VSCode**（关闭所有窗口），让扩展宿主重新加载。

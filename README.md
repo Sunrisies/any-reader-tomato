@@ -85,7 +85,7 @@
 **从 VSIX 安装**
 
 ```powershell
-code --install-extension any-reader-tomato-1.12.0.vsix --force
+code --install-extension any-reader-tomato-1.12.1.vsix --force
 ```
 
 安装/升级/卸载后请**完全重启 VSCode**。内置番茄下载器为 Windows 版，番茄下载相关功能目前仅支持 Windows 上的 VSCode；本地 TXT/EPUB 阅读不受平台限制。
@@ -128,7 +128,7 @@ pnpm install --ignore-scripts        # isolated-vm 等非必要原生模块可�
 pnpm vscode:build                    # 构建 web 界面 + 扩展宿主
 
 # 打包 VSIX（自动备份并还原被 publish.cjs 改写的 package.json）
-node scripts/package-vscode.mjs any-reader-tomato-1.12.0.vsix
+node scripts/package-vscode.mjs any-reader-tomato-1.12.1.vsix
 
 # 发布到 Marketplace（需先设置环境变量 VSCE_PAT）
 node scripts/publish-vscode.mjs
